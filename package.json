@@ -1,0 +1,39 @@
+{
+  "name": "Chibi-Ye-Shanguang",
+  "version": "1.2.0",
+  "description": "Chibi Ye Shanguang",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dist": "electron-builder",
+    "build": "electron-builder",
+    "rebuild": "electron-rebuild -f -w native-anim"
+  },
+  "build": {
+    "appId": "Anonymous",
+    "productName": "Chibi Ye Shanguang",
+    "win": {
+      "icon": "icon.png",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.1"
+  },
+  "allowScripts": {
+    "electron@45.6.1": true,
+    "electron-winstaller@5.4.4": true
+  }
+}

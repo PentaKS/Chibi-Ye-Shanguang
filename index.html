@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Anime Girl</title>
+        <style>
+            @font-face {
+                font-family: "pixel font";
+                src: url(font/PixelifySans-VariableFont_wght.ttf);
+            }
+            #menu {
+                visibility: hidden;
+                position: absolute;
+                width: 100px;
+                height: auto;
+                background-color: rgb(74, 73, 73);
+                border-radius: 5px;
+                padding: 1px;
+                align-self: center;
+            }
+
+            .option {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                /* margin: 5px;
+                padding: 5px; */
+                color: white;
+                font-size: 10;
+                font-family: "pixel font";
+                font-weight: bold;
+            }
+
+            #menu .option:hover {
+                background-color: rgb(32, 31, 31);
+            }
+
+            #menu #exit:hover {
+                color: red;
+            }
+
+            /* Only the drag handle moves the window */
+            #dragpoint {
+                -webkit-app-region: drag;
+            }
+
+            /* Buttons and menu must remain clickable */
+            #menu,
+            .btns {
+                -webkit-app-region: no-drag;
+            }
+            #dragpoint:hover {
+                display: grid;
+                background-color: rgba(250, 95, 95, 0.551);
+                color: white;
+                align-items: center;
+            }
+            .btns {
+                width: 15px;
+                height: 15px;
+                background-color: rgb(255, 255, 255);
+                font-size: small;
+                display: grid;
+                justify-content: center;
+                color: black;
+            }
+            .btns:hover {
+                background-color: rgb(74, 73, 73);
+                color: white;
+            }
+            .btns.active {
+                background: rgb(74, 73, 73);
+                color: rgb(255, 255, 89);
+            }
+        </style>
+    </head>
+
+    <body style="margin: 0; padding: 0; background-color: transparent">
+        <div
+            id="img_container"
+            style="
+                width: 100%;
+                height: 90vh;
+                background-color: transparent;
+                display: flex;
+                align-self: center;
+                user-select: none;
+                margin-top: 15px;
+            "
+        >
+            <div id="menu">
+                <div class="option" id="dragpoint" style="cursor: move">
+                    Drag
+                </div>
+                <div class="option" style="justify-content: space-evenly">
+                    <div
+                        class="btns"
+                        id="minimize"
+                        style="width: 45%; font-size: 15px; height: 20px"
+                    >
+                        Hide
+                    </div>
+                    <div
+                        class="btns"
+                        id="exit"
+                        style="width: 45%; font-size: 15px; height: 20px"
+                    >
+                        Exit
+                    </div>
+                </div>
+
+                <div
+                    class="option"
+                    style="display: flex; justify-content: space-evenly"
+                >
+                    <div
+                        class="btns"
+                        id="mute"
+                        onclick="mute_audio()"
+                        style="width: 45%; font-size: 15px; height: 20px"
+                    >
+                        <!-- Mute -->mute
+                    </div>
+                    <div
+                        class="btns"
+                        id="unmute"
+                        onclick="un_mute_audio()"
+                        style="width: 45%; font-size: 15px; height: 20px"
+                    >
+                        <!-- Un-mute -->play
+                    </div>
+                </div>
+
+                <div class="option" style="justify-content: space-evenly">
+                    <div
+                        class="btns"
+                        id="auto"
+                        style="width: 45%; font-size: 15px; font-weight: bolder; height: 20px"
+                    >
+                        auto
+                    </div>
+                    <div
+                        class="btns"
+                        id="repeat"
+                        style="width: 45%; font-size: 15px; font-weight: bolder; height: 20px"
+                    >
+                        loop
+                    </div>
+                </div>
+                
+                <div
+                    class="option"
+                    id="changemusic"
+                    style="display: flex; justify-content: space-evenly"
+                >
+                    <div class="btns" onclick="prev()"><</div>
+                    Music
+                    <div class="btns" onclick="next()">></div>
+                </div>
+                <div
+                    class="option"
+                    id="changecharcter"
+                    style="display: flex; justify-content: space-evenly"
+                >
+                    <div class="btns" onclick="prev_girl()"><</div>
+                    Girl
+                    <div class="btns" onclick="next_girl()">></div>
+                </div>
+                <!-- <div class="option" id="more" >
+                More...
+            </div> -->
+            </div>
+
+            <img
+                src="userData/assets/lonely-dance-ye-shunguang-dance.gif"
+                style="width: 100%; height: auto"
+                alt=""
+                ondblclick="menuON()"
+                onclick="menuOFF()"
+                id="girl_image"
+            />
+            <div >
+                <audio src="" autoplay id="aud" muted></audio>
+            </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
