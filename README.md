@@ -16,8 +16,8 @@ inspired from some insta reels, A fun little hobby project made with help of AI 
   | play | to play any random song out of the target folder |
   | Auto | to autoplay any random song out of target folder (Toggle) |
   | Loop | to loop for the current song (Toggle) |
-  | `<` Music `>` | Music slider to sequentally move through the target folder for music |
-  | `<` Girl `>`  | Gif Slider to sequentally move through the target folder for gif files |
+  | `<` Music `>` | Music slider to sequentially move through the target folder for music |
+  | `<` Girl `>`  | Gif Slider to sequentially move through the target folder for gif files |
 
 * Apart form UI App also has Shortcut keys:
   | Key/Combination | Usage |
