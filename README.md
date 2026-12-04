@@ -1,5 +1,6 @@
 # Chibi Ye Shanguang
 A fun little hobby project made with help of AI that can play music and display gifs on your screen while also having simple and minimal UI and shortcuts
+<br>
 <img width="240" height="240" alt="Video Project 18" src="https://github.com/user-attachments/assets/9abcbb8f-c19a-48af-b977-b2e04fe42066" />
 
 # Features
