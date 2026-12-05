@@ -1,5 +1,7 @@
 # Chibi Ye Shanguang
-A fun little hobby project made with help of AI that can play music and display gifs on your screen while also having simple and minimal UI and shortcuts
+inspired from some insta reels, A fun little hobby project made with help of AI that can play music and display gifs on your screen while also having simple and minimal UI and shortcuts
+<br>
+<img width="240" height="240" alt="Video Project 18" src="https://github.com/user-attachments/assets/9abcbb8f-c19a-48af-b977-b2e04fe42066" />
 
 # Features
 * Transparent .gif files in size of 150px X 150px window with small UI 
@@ -14,8 +16,8 @@ A fun little hobby project made with help of AI that can play music and display 
   | play | to play any random song out of the target folder |
   | Auto | to autoplay any random song out of target folder (Toggle) |
   | Loop | to loop for the current song (Toggle) |
-  | `<` Music `>` | Music slider to sequentally move through the target folder for music |
-  | `<` Girl `>`  | Gif Slider to sequentally move through the target folder for gif files |
+  | `<` Music `>` | Music slider to sequentially move through the target folder for music |
+  | `<` Girl `>`  | Gif Slider to sequentially move through the target folder for gif files |
 
 * Apart form UI App also has Shortcut keys:
   | Key/Combination | Usage |
