@@ -7,14 +7,44 @@ const { pathToFileURL } = require("url");
 const $ = (id) => document.getElementById(id);
 
 // ---------- Menu ----------
+const MENU_HIDE_MS = 3000; // hide the menu this long after the mouse is off it
+
 let menuBound = false;
+let menuTimer = null;
+
+function clearMenuTimer() {
+  if (menuTimer !== null) {
+    clearTimeout(menuTimer);
+    menuTimer = null;
+  }
+}
+
+function startMenuTimer() {
+  clearMenuTimer();
+
+  menuTimer = setTimeout(() => {
+    menuTimer = null;
+    // If the mouse is sitting on the menu, keep it open and check again later
+    if ($("menu").matches(":hover")) startMenuTimer();
+    else {
+      menuOFF();
+    } 
+  }, MENU_HIDE_MS);
+}
 
 function menuON() {
   const menu = $("menu");
   menu.style.visibility = "visible";
+  startMenuTimer(); // starts (or restarts) the 4 second countdown
 
-  if (menuBound) return; // attach the click handlers only once
+  if (menuBound) return; // attach the listeners only once
   menuBound = true;
+
+  // Mouse on the menu keeps it open; leaving it restarts the countdown
+  menu.addEventListener("mouseenter", clearMenuTimer);
+  menu.addEventListener("mouseleave", () => {
+    if (menu.style.visibility === "visible") startMenuTimer();
+  });
 
   $("exit").addEventListener("click", () => {
     document.body.style.opacity = "0"; // <=== jugaad
@@ -23,11 +53,12 @@ function menuON() {
 
   $("minimize").addEventListener("click", () => {
     ipcRenderer.send("minimise");
-    $("menu").style.visibility = "hidden";
+    menuOFF();
   });
 }
 
 function menuOFF() {
+  clearMenuTimer();
   $("menu").style.visibility = "hidden";
 }
 
